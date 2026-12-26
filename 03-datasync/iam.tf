@@ -54,3 +54,10 @@ resource "aws_iam_role_policy" "s3" {
     ]
   })
 }
+
+# DataSync tests its access when a task is created, and a new role takes a
+# few seconds to work everywhere in AWS. Too early, and the test is refused.
+resource "time_sleep" "role_ready" {
+  create_duration = "30s"
+  depends_on      = [aws_iam_role_policy.s3]
+}

@@ -44,7 +44,7 @@ resource "aws_datasync_location_s3" "efs" {
     bucket_access_role_arn = aws_iam_role.s3.arn
   }
   tags       = { Name = "datasync-s3-efs" }
-  depends_on = [aws_iam_role_policy.s3]
+  depends_on = [time_sleep.role_ready]
 }
 
 resource "aws_datasync_task" "efs" {
