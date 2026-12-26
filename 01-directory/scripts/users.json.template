@@ -1,0 +1,33 @@
+{
+  "domain": {
+    "dnsZone": "${DNS_ZONE}",
+    "netbios": "${NETBIOS}",
+    "userBaseDn": "${USER_BASE_DN}"
+  },
+  "groups": [
+    { "name": "mcloud-users", "gidNumber": 10001 },
+    { "name": "us",           "gidNumber": 10002 }
+  ],
+  "users": [
+    {
+      "username": "jsmith",
+      "givenName": "John",
+      "surname": "Smith",
+      "password": "${jsmith_password}",
+      "uidNumber": 10001,
+      "gidNumber": 10001,
+      "primaryGroup": "mcloud-users",
+      "extraGroups": ["us"]
+    },
+    {
+      "username": "svc-datasync",
+      "givenName": "DataSync",
+      "surname": "Service",
+      "password": "${svc_password}",
+      "uidNumber": 10002,
+      "gidNumber": 10001,
+      "primaryGroup": "mcloud-users",
+      "extraGroups": ["us"]
+    }
+  ]
+}
