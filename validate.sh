@@ -18,6 +18,10 @@ cd "$(dirname "$0")"
 export AWS_DEFAULT_REGION="us-east-1"
 export AWS_REGION="us-east-1"
 
+# Ride out a short network drop. Terraform reads this too; 25 is its default.
+export AWS_RETRY_MODE="standard"
+export AWS_MAX_ATTEMPTS="25"
+
 # ==============================================================================
 # LAB VALUES
 # ==============================================================================
@@ -79,7 +83,7 @@ sync() {
     for way in efs smb; do
       aws datasync describe-task-execution --output json \
         --task-execution-arn "$(cat "${work}/${way}${n}.arn")" \
-        >"${work}/${way}${n}.json"
+        >"${work}/${way}${n}.json" || true # asked again in 5 seconds
       status=$(jq -r .Status "${work}/${way}${n}.json")
       [[ "${status}" == "SUCCESS" || "${status}" == "ERROR" ]] || busy=yes
     done

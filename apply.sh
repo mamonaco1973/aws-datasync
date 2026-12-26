@@ -14,6 +14,10 @@ cd "$(dirname "$0")"
 export AWS_DEFAULT_REGION="us-east-1"
 export AWS_REGION="us-east-1"
 
+# Ride out a short network drop. Terraform reads this too; 25 is its default.
+export AWS_RETRY_MODE="standard"
+export AWS_MAX_ATTEMPTS="25"
+
 ./check_env.sh
 
 build() {

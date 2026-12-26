@@ -13,6 +13,10 @@ cd "$(dirname "$0")"
 export AWS_DEFAULT_REGION="us-east-1"
 export AWS_REGION="us-east-1"
 
+# Ride out a short network drop. Terraform reads this too; 25 is its default.
+export AWS_RETRY_MODE="standard"
+export AWS_MAX_ATTEMPTS="25"
+
 deployed() {
   [[ -n "$(terraform -chdir="$1" state list 2>/dev/null || true)" ]]
 }
@@ -35,7 +39,7 @@ for dir in 03-datasync 04-agent; do
     aws datasync cancel-task-execution --task-execution-arn "${execution}"
     for _ in $(seq 1 60); do
       status=$(aws datasync describe-task-execution \
-        --task-execution-arn "${execution}" --query Status --output text)
+        --task-execution-arn "${execution}" --query Status --output text || true)
       [[ "${status}" == "ERROR" || "${status}" == "SUCCESS" ]] && break
       sleep 5
     done
